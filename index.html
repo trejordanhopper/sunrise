@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sunrise Sunset</title>
+</head>
+
+<body>
+
+<h1>Sunrise and Sunset</h1>
+
+<p id="result">Loading...</p>
+
+<script>
+
+navigator.geolocation.getCurrentPosition(async function(position) {
+
+    let lat = position.coords.latitude;
+    let lng = position.coords.longitude;
+
+    let url = `https://api.sunrisesunset.io/json?lat=${lat}&lng=${lng}`;
+
+    let response = await fetch(url);
+    let data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "Sunrise: " + data.results.sunrise + "<br>" +
+        "Sunset: " + data.results.sunset;
+
+});
+
+</script>
+
+</body>
+</html>
